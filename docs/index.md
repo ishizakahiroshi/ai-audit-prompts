@@ -11,7 +11,7 @@ okf_version: "0.2"
 ## 起動と規約
 
 - [共通監査prompt起動ルール](README_activation.md): `target → DB/profile → capability` で正典を選ぶ。
-- [docs命名・metadata規則](README_naming.md): 正典、deprecated alias、metadata値域を定義する。
+- [docs命名・metadata規則](README_naming.md): 正典filenameとmetadata値域を定義する。
 - [app監査の共通契約](README_invariants.md): scope、approval、profile、evidence、検証、summaryの正本。
 - [server診断の共通契約](README_invariants_server.md): 完全read-only、接続先照合、診断、evidence、summaryの正本。
 - [HTMLレポート・評価の共通契約](README_html-report.md): 既定HTML出力、明示要求時の点数表示、保存と判断下書き。
@@ -27,31 +27,6 @@ okf_version: "0.2"
 - [管理下server診断（完全read-only）](audit_server.md): 所有・管理下のLinux / Unix系serverの実効状態を変更せず調べ、対策を提言する。Windows Serverは現版の対象外。
 - [資料と実装の差異監査（完全非変更）](audit_doc_vs_impl.md): 必須指定された資料のclaimを、現行実装・設定・UI・正典と突合する。
 
-## 移行用deprecated alias
+## 削除した旧path
 
-次の14ファイルは旧pathから後継正典を案内するだけのaliasです。paste-ready promptではなく、自動選択・推奨一覧・正典数に含めません。
-
-app（後継: `audit_app.md`、DB引数をalias metadataに保持）:
-
-- [codex / DBあり](codex_audit_db_app.md)
-- [codex / DBなし](codex_audit_db_less_app.md)
-- [claude_ultracode / DBあり](claude_ultracode_audit_db_app.md)
-- [claude_ultracode / DBなし](claude_ultracode_audit_db_less_app.md)
-- [claude_fable / DBあり](claude_fable_audit_db_app.md)
-- [claude_fable / DBなし](claude_fable_audit_db_less_app.md)
-- [generic / DBあり](generic_audit_db_app.md)
-- [generic / DBなし](generic_audit_db_less_app.md)
-
-server（後継: `audit_server.md`）:
-
-- [codex](codex_audit_server.md)
-- [claude_ultracode](claude_ultracode_audit_server.md)
-- [claude_fable](claude_fable_audit_server.md)
-- [generic](generic_audit_server.md)
-
-doc-vs-impl（後継: `audit_doc_vs_impl.md`）:
-
-- [claude_ultracode](claude_ultracode_audit_doc_vs_impl.md)
-- [generic](generic_audit_doc_vs_impl.md)
-
-aliasは1回の移行releaseだけ残し、repo内外consumerの移行確認後に別planで削除します。
+統合前のtool別14 path（`codex_audit_*`・`claude_ultracode_audit_*`・`claude_fable_audit_*`・`generic_audit_*`）は削除しました。旧pathから後継正典と引数への対応は [CHANGELOG](../CHANGELOG.md) のRemovedにあります。

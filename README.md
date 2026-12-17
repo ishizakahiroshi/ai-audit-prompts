@@ -135,26 +135,25 @@ HTMLは既定で出力します（`HTML出力: あり`。`なし`ならMarkdown�
 
 ## ディレクトリ構成
 
-`docs/` 直下の公開Markdownは23本です。内訳はpaste-ready正典3本、移行用alias 14本、routing/invariants/index 5本、HTML契約1本です。
+`docs/` 直下の公開Markdownは9本です。内訳はpaste-ready正典3本、routing/invariants/index 5本、HTML契約1本です。
 
 ```text
 docs/
   index.md                    OKF v0.2 Bundleの入口
   README_activation.md        対象中心の起動・routing規約
-  README_naming.md            正典・aliasの命名とmetadata
+  README_naming.md            正典の命名とmetadata
   README_invariants.md        app監査の共通契約
   README_invariants_server.md server診断の完全read-only契約
   README_html-report.md       HTML出力・評価・雛形の共通契約
   audit_app.md                app/source code監査の正典
   audit_server.md             managed server診断の正典
   audit_doc_vs_impl.md        資料と実装の差異監査の正典
-  *_audit_*.md                旧14pathのdeprecated alias
   local/                      非公開作業記録（gitignore対象）
 templates/audit-report.html   自己完結の共通雛形
 examples/audit-report.example.html 全て合成のデモ
 ```
 
-旧tool別14pathは1回の移行releaseだけ案内用に残します。aliasはpaste-ready promptではなく、自動選択・推奨一覧・正典数に含めません。repo内外consumerの移行確認後、次の破壊的変更を扱う別planで削除します。
+旧tool別14path（`codex_audit_*` など）のdeprecated aliasは、1回の移行releaseを経て削除しました。旧pathを使っていた場合は、[CHANGELOG](CHANGELOG.md) のRemovedにある対応表で対象別の正典3本へ置き換えてください。
 
 `docs/` はOpen Knowledge Format (OKF) v0.2 Bundleでもあり、[`docs/index.md`](docs/index.md)からrouting、正典、invariantsへ段階的に辿れます。
 

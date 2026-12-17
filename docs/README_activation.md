@@ -146,11 +146,9 @@ HTMLと点数は独立する。共通契約・雛形・最小構成は [`README_
 
 reportのmetadataは、監査report種別と状態（`draft` / `stable`）が分かる形にし、監査reportを自動archive・自動期限の対象にしない。key名と形式は受け手の文書運用に合わせてよい（例: docsweepなら `type: audit-report`、`status: draft|stable`、`docsweep_policy: never_archive`）。監査事実/evidenceの正本はreport、未対応作業の実行正本はrelated先の実行md（plan / bugfix / issue tracker等）とする。
 
-## deprecated alias
+## 削除した旧path
 
-統合前のtool × DB/target 14 pathは移行案内として1回のreleaseだけ残すが、自動選択・推奨一覧・正典prompt数へ含めない。aliasはpaste-ready promptではなく、必ず後継3本の全文を使う。
-
-alias削除はrepo内外consumer移行後の別planで行う。新規workで旧pathを選ばない。
+統合前のtool × DB/target 14 pathは削除済み。旧pathを指定された場合は、CHANGELOGのRemovedの対応表で後継3本のどれかと引数（appはDB区分）へ読み替え、その正典の全文を使う。
 
 ## 任意の起動adapter
 
