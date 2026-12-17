@@ -7,7 +7,31 @@
 
 ### Changed
 
-- 2026-11-11: README日英の紹介動画の案内を、v1.0.0の動画（23秒）からv1.2.0の動画（25秒）へ替えた。作品紹介のカバー画像と動画情報（`portfolio.md`、`portfolio/promo-cover-v1.2.0.jpg`）も同じ動画へ更新した。v1.0.0のカバー画像は残している。
+- 2026-11-11: README日英の紹介動画の案内を、v1.0.0の動画（23秒）からv1.2.0の動画（25秒）へ替えた。作品紹介のカバー画像と動画情報（`portfolio.md`、`portfolio/promo-cover-v1.2.0.jpg`）も同じ動画へ更新した。
+
+### Removed
+
+- **破壊的変更**: 1.0.0でdeprecatedにした統合前の旧14 prompt path（移行用alias）を削除した。1.0.0のDeprecatedに書いた「1回の移行release後」の条件を、1.1.0と1.2.0の2回のreleaseで満たした。旧pathを使っている場合は、次の対応で対象別の正典へ置き換える。
+
+  | 旧path | 後継 | 引数 |
+  |---|---|---|
+  | `docs/codex_audit_db_app.md` | `docs/audit_app.md` | DB区分: あり |
+  | `docs/codex_audit_db_less_app.md` | `docs/audit_app.md` | DB区分: なし |
+  | `docs/claude_ultracode_audit_db_app.md` | `docs/audit_app.md` | DB区分: あり |
+  | `docs/claude_ultracode_audit_db_less_app.md` | `docs/audit_app.md` | DB区分: なし |
+  | `docs/claude_fable_audit_db_app.md` | `docs/audit_app.md` | DB区分: あり |
+  | `docs/claude_fable_audit_db_less_app.md` | `docs/audit_app.md` | DB区分: なし |
+  | `docs/generic_audit_db_app.md` | `docs/audit_app.md` | DB区分: あり |
+  | `docs/generic_audit_db_less_app.md` | `docs/audit_app.md` | DB区分: なし |
+  | `docs/codex_audit_server.md` | `docs/audit_server.md` | なし |
+  | `docs/claude_ultracode_audit_server.md` | `docs/audit_server.md` | なし |
+  | `docs/claude_fable_audit_server.md` | `docs/audit_server.md` | なし |
+  | `docs/generic_audit_server.md` | `docs/audit_server.md` | なし |
+  | `docs/claude_ultracode_audit_doc_vs_impl.md` | `docs/audit_doc_vs_impl.md` | なし |
+  | `docs/generic_audit_doc_vs_impl.md` | `docs/audit_doc_vs_impl.md` | なし |
+
+  `docs/` 直下の公開Markdownは23本から9本（正典3、routing/invariants/index 5、HTML契約1）になった。`docs/index.md`、`docs/README_activation.md`、`docs/README_naming.md`、README日英、`CLAUDE.md`、`AGENTS.md` のalias記述も合わせて直した。
+- どこからも参照されていない作品紹介の旧画像 `portfolio/promo-cover-v1.0.0.jpg` と `portfolio/overview-2026-09-28.jpg` を削除した。`portfolio.md` とREADME日英は `portfolio/promo-cover-v1.2.0.jpg` を使う。
 
 ## [1.2.0] - 2026-11-11
 

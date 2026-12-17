@@ -1,7 +1,7 @@
 ---
 type: "Naming Convention"
 title: "docs 命名・metadata規則"
-description: "対象中心の正典prompt、deprecated alias、OKF選択metadataを定義する正本。"
+description: "対象中心の正典promptとOKF選択metadataを定義する正本。"
 tags: ["audit", "naming", "metadata"]
 status: "stable"
 ---
@@ -58,36 +58,10 @@ frontmatterは貼り付け対象外のため、promptの版は本文側に置く
 | `README_activation.md` | `Audit Routing Policy` |
 | `README_naming.md` | `Naming Convention` |
 | `README_html-report.md` | `Audit Report Contract` |
-| 旧path alias | `Deprecated Audit Alias` |
 
-## deprecated alias
+## 削除した旧path
 
-統合前の14 pathは、1回の移行リリースだけpath案内互換として残す。aliasはpaste-ready互換ではない。
-
-対象:
-
-- app 8本: `codex|claude_ultracode|claude_fable|generic` × `db_app|db_less_app`
-- server 4本: 同4toolの `*_audit_server.md`
-- doc-vs-impl 2本: `claude_ultracode_audit_doc_vs_impl.md` / `generic_audit_doc_vs_impl.md`
-
-aliasのfrontmatterは正典promptとして自動選択されない形にする。
-
-```yaml
-type: "Deprecated Audit Alias"
-status: "deprecated"
-deprecation:
-  successor: "audit_app.md"
-  arguments:
-    DB区分: "あり"
-  removal: "次の破壊的変更release。repo内外consumer移行確認後に別planで削除"
-```
-
-- `audit.*` metadataを付けない。
-- 監査本文、profile、rubric、tool固有起動instructionsを複製しない。
-- successorの相対link、旧DB引数対応、削除gateだけを書く。
-- 正典prompt数、推奨一覧、自動routing、OKF主要導線へ含めない。
-
-alias削除前に、repo外skill等のactive consumerが新3本へ移行済みであることと、旧path検索結果が履歴参照だけであることを確認する。
+統合前の14 path（`codex|claude_ultracode|claude_fable|generic` × `db_app|db_less_app`、同4toolの `*_audit_server.md`、`claude_ultracode|generic` の `*_audit_doc_vs_impl.md`）は、移行用aliasを1回の移行release後に削除した。旧pathから後継正典と引数への対応はCHANGELOGのRemovedに残す。
 
 ## 任意adapter
 

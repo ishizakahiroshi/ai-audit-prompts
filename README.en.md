@@ -135,26 +135,25 @@ HTML is produced by default (`HTML出力: あり`; set `なし` for Markdown onl
 
 ## Repository layout
 
-There are 23 public Markdown files directly under `docs/`: 3 paste-ready canonicals, 14 migration aliases, 5 routing/invariant/index documents, and 1 HTML report contract.
+There are 9 public Markdown files directly under `docs/`: 3 paste-ready canonicals, 5 routing/invariant/index documents, and 1 HTML report contract.
 
 ```text
 docs/
   index.md                    OKF v0.2 bundle entry
   README_activation.md        target-based activation and routing policy
-  README_naming.md            canonical and alias naming/metadata
+  README_naming.md            canonical naming/metadata
   README_invariants.md        shared app-audit contract
   README_invariants_server.md completely read-only server contract
   README_html-report.md       shared HTML output, rating, and template contract
   audit_app.md                canonical app/source audit
   audit_server.md             canonical managed-server diagnosis
   audit_doc_vs_impl.md        canonical doc-versus-implementation audit
-  *_audit_*.md                deprecated aliases for 14 legacy paths
   local/                      private working records (gitignored)
 templates/audit-report.html   self-contained shared template
 examples/audit-report.example.html fully synthetic demo
 ```
 
-The 14 former tool-specific paths remain as navigation aliases for one migration release. They are not paste-ready prompts and are excluded from automatic selection, recommendations, and the canonical count. After in-repository and external consumers have migrated, a separate plan for the next breaking change will remove them.
+The deprecated aliases for the 14 former tool-specific paths (such as `codex_audit_*`) have been removed after one migration release. If you used an old path, switch to the matching target-based canonical prompt using the mapping table under Removed in the [CHANGELOG](CHANGELOG.md).
 
 The `docs/` directory is also an Open Knowledge Format (OKF) v0.2 bundle. Start at [`docs/index.md`](docs/index.md) for progressive disclosure through routing, a canonical prompt, and its invariants.
 
