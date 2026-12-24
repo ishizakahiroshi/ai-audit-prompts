@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 2026-12-25: README日英の紹介動画の案内を、v1.2.0の動画（25秒）からv2.0.0の動画（21秒）へ替えた。作品紹介のカバー画像と動画情報（`portfolio.md`、`portfolio/promo-cover-v2.0.0.jpg`）も同じ動画へ更新した。
+
 ## [2.0.0] - 2026-12-25
 
 ### Changed

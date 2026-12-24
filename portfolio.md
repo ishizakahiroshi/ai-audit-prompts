@@ -1,11 +1,11 @@
 ---
 cover:
-  path: portfolio/promo-cover-v1.2.0.jpg
+  path: portfolio/promo-cover-v2.0.0.jpg
   alt: {ja: "ai-audit-prompts の紹介動画", en: "ai-audit-prompts overview video"}
 video:
   provider: youtube
-  id: "OuxBLo3gKD4"
-  durationSeconds: 25
+  id: "StNt5iJ_K84"
+  durationSeconds: 21
 schemaVersion: 1
 color: "#8b6fd6"
 initials: "ap"
