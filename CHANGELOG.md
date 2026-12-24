@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-25
+
 ### Changed
 
 - 2026-11-11: README日英の紹介動画の案内を、v1.0.0の動画（23秒）からv1.2.0の動画（25秒）へ替えた。作品紹介のカバー画像と動画情報（`portfolio.md`、`portfolio/promo-cover-v1.2.0.jpg`）も同じ動画へ更新した。
@@ -94,7 +96,8 @@
 
 - secrets-scanのGitファイル一覧をNUL区切りで取得し、日本語・空白・引用符を含むファイル名も検査できるようにした。
 
-[Unreleased]: https://github.com/ishizakahiroshi/ai-audit-prompts/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/ishizakahiroshi/ai-audit-prompts/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/ishizakahiroshi/ai-audit-prompts/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/ishizakahiroshi/ai-audit-prompts/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ishizakahiroshi/ai-audit-prompts/compare/v1.0.0...v1.1.0
 
