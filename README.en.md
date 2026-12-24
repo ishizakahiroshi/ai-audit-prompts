@@ -31,8 +31,10 @@ A collection of paste-ready prompts for auditing applications, managed servers, 
 ### 1. Clone the repository
 
 ```text
-git clone <repository URL> ai-audit-prompts
+git clone https://github.com/ishizakahiroshi/ai-audit-prompts.git
 ```
+
+In the examples below, replace `<repo>` with the path of the cloned folder.
 
 For ongoing use, pin your copy by checking out a release tag or a commit SHA, and before switching to a newer version, read the CHANGELOG and the diff of the three canonical prompts.
 
@@ -165,4 +167,11 @@ This public repository contains only reusable methods. Do not commit:
 - Customer-specific server configurations, IP addresses, hostnames, or names
 - Investigation notes, logs, plans, or reports for a particular project
 
-Use `docsweep okf-check docs --json` to check public Markdown consistency and `node scripts/secrets-scan.dual.mjs --native-only --all-tracked` (doxguard) to scan for secrets. This repository contains no product application, generation CLI, or build artifacts. The HTML template includes inline JavaScript for response drafts.
+Use `docsweep okf-check docs --json` ([docsweep](https://pypi.org/project/docsweep/)) to check public Markdown consistency and [doxguard](https://www.npmjs.com/package/doxguard) 0.2.0 to scan for secrets. For the secret scan, install doxguard at the root of this repository first (`node_modules/` is ignored by Git); without it, the scan fails with `scanner execution or JSON contract failed`.
+
+```text
+npm install --prefix . --no-save --package-lock=false --ignore-scripts doxguard@0.2.0
+node scripts/secrets-scan.dual.mjs --native-only --all-tracked
+```
+
+This repository contains no product application, generation CLI, or build artifacts. The HTML template includes inline JavaScript for response drafts.

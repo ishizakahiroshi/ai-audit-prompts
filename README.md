@@ -31,8 +31,10 @@
 ### 1. cloneする
 
 ```text
-git clone <このリポジトリのURL> ai-audit-prompts
+git clone https://github.com/ishizakahiroshi/ai-audit-prompts.git
 ```
+
+以下の例の `<repo>` は、cloneしたfolderのpathに置き換えてください。
 
 継続して使う場合は release tag か commit SHA を checkout して固定し、更新するときは CHANGELOG と正典3本の diff を読んでから切り替えてください。
 
@@ -165,4 +167,11 @@ examples/audit-report.example.html 全て合成のデモ
 - server構成、IP、hostname、顧客名等の案件固有情報
 - 特定projectの調査memo、log、plan、report
 
-公開Markdownの整合確認には `docsweep okf-check docs --json`、秘密検査には `node scripts/secrets-scan.dual.mjs --native-only --all-tracked`（doxguard）を使えます。このrepositoryには製品アプリ・生成CLI・build成果物はありません。HTML雛形には判断下書き用のインラインJSがあります。
+公開Markdownの整合確認には `docsweep okf-check docs --json`（[docsweep](https://pypi.org/project/docsweep/)）、秘密検査には [doxguard](https://www.npmjs.com/package/doxguard) 0.2.0 を使えます。秘密検査は、このrepositoryのrootで先にdoxguardを入れてから実行してください（`node_modules/` はGit管理外です）。入っていないと `scanner execution or JSON contract failed` で失敗します。
+
+```text
+npm install --prefix . --no-save --package-lock=false --ignore-scripts doxguard@0.2.0
+node scripts/secrets-scan.dual.mjs --native-only --all-tracked
+```
+
+このrepositoryには製品アプリ・生成CLI・build成果物はありません。HTML雛形には判断下書き用のインラインJSがあります。
