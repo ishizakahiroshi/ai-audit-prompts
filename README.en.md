@@ -8,6 +8,8 @@
 
 See the [CHANGELOG](CHANGELOG.md) for changes by version and [GitHub Releases](https://github.com/ishizakahiroshi/ai-audit-prompts/releases) for published, tagged versions.
 
+To report a vulnerability in this repository, follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
+
 A collection of paste-ready prompts for auditing applications, managed servers, and documentation-versus-implementation without routing by product or model name. Select one of three target-based canonical prompts, then resolve the DB category, security profiles, and the capabilities actually available in the execution environment.
 
 <p align="center">

@@ -8,6 +8,8 @@
 
 版ごとの変更点は [CHANGELOG](CHANGELOG.md)、タグ付きの公開版は [GitHub Releases](https://github.com/ishizakahiroshi/ai-audit-prompts/releases) を参照してください。
 
+このrepositoryの脆弱性は、公開のIssueに書かず、[SECURITY.md](SECURITY.md) の手順で非公開で報告してください。
+
 実行製品やモデル名に依存せず、AI にアプリ、管理下サーバー、資料と実装の差異を監査させるための貼り付け用プロンプト集です。監査対象から3本の正典を選び、DB区分、security profile、実行環境のcapabilityを順に解決します。
 
 <p align="center">
