@@ -45,6 +45,9 @@ docs/local/
 # --- assets（コミット済みファイルは追跡継続。新規ファイルは無視）---
 assets/
 
+# --- 秘密検査用に入れるdoxguard ---
+node_modules/
+
 # --- OS / エディタ ---
 .DS_Store
 Thumbs.db

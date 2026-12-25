@@ -90,5 +90,6 @@ test('missing staged blob is a coverage failure, not an empty success',()=>fixtu
  const oid='1'.repeat(40);git(root,['update-index','--add','--cacheinfo',`100644,${oid},missing.txt`]);unchanged(root,()=>assert.throws(()=>stagedSnapshot(root)));
 }));
 test('newline filenames fail closed instead of truncating target list',()=>fixture(root=>{
- writeFileSync(join(root,'line\nbreak.txt'),'synthetic');git(root,['add','--','line\nbreak.txt']);unchanged(root,()=>assert.throws(()=>stagedSnapshot(root),/unrepresentable/));
+ // Windows cannot create this file name, so write only the index entry (Git for Windows needs protectNTFS off for that).
+ const oid=git(root,['rev-parse','HEAD:original.txt']);git(root,['-c','core.protectNTFS=false','update-index','--add','--cacheinfo',`100644,${oid},line\nbreak.txt`]);unchanged(root,()=>assert.throws(()=>stagedSnapshot(root),/unrepresentable/));
 }));

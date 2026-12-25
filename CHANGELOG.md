@@ -5,9 +5,19 @@
 
 ## [Unreleased]
 
+### Added
+
+- 2026-12-25: 脆弱性をGitHubで非公開に報告する手順（`SECURITY.md`、日英）を追加し、README日英からリンクした。
+
 ### Changed
 
 - 2026-12-25: README日英の紹介動画の案内を、v1.2.0の動画（25秒）からv2.0.0の動画（21秒）へ替えた。作品紹介のカバー画像と動画情報（`portfolio.md`、`portfolio/promo-cover-v2.0.0.jpg`）も同じ動画へ更新した。
+
+### Fixed
+
+- 2026-12-25: README日英の秘密検査の案内に、先にdoxguard 0.2.0を入れる手順を足した。clone直後に案内どおり実行すると、理由の分からないエラーで失敗していた。手順で作られる `node_modules/` は `.gitignore` へ足した。
+- 2026-12-25: README日英のclone手順を実際のURLにし、例の `<repo>` に何を入れるかを書いた。
+- 2026-12-25: HTML雛形（`templates/audit-report.html`）に古いprompt版の日付が残っていたのを「未記入」にした。差し替え忘れると、使っていない版が報告に載る状態だった。
 
 ## [2.0.0] - 2026-12-25
 

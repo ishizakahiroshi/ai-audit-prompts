@@ -65,6 +65,7 @@ scripts/                       doxguard実行アダプタ(secrets-scan.dual/stag
 .githooks/pre-commit           doxguard prereleaseをopt-inした環境だけのcommit前scan（未設定では検査しない）
 .github/workflows/             push/PR secrets scan
 README.md / README.en.md       日本語 / 英語の公開入口
+SECURITY.md                    脆弱性を非公開で報告する手順（日英）
 CHANGELOG.md / LICENSE
 ```
 
