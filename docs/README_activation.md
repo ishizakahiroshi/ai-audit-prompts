@@ -48,7 +48,21 @@ status: "stable"
 
 repository/source codeを対象にsecurity、vulnerability、bug、dependency、maintainabilityを調べる依頼はappとする。app正典はDB区分とsecurity profileを内部で解決する。
 
-## 2. tool/modelではなくcapabilityを記録する
+## 2. appのDB区分とprofile
+
+DB区分はfile選択ではなく `audit_app.md` の引数として渡す。`確認: あり` の場合、DB区分とprofileの自動判定は承認後に行う。
+
+| user指定/状況 | `DB区分` |
+|---|---|
+| 明示的にDBあり | `あり` |
+| 明示的にDBなし | `なし` |
+| 未指定 | `自動` |
+
+自動時はpromptがmanifest、dependency/lock、schema、migration、ORM/SQL、DB driver、接続設定を軽く確認し、`あり / なし / unknown` と根拠をreportへ残す。判定不能でも本番接続やmigrationを試さない。
+
+appはWeb/API、AI/agent/MCP/RAG、native、desktop、mobile、browser extension、CLI、library/package、CI/CD/supply chain、cloud/IaC/Kubernetes、DBあり/なしを複数profileとして `selected / skipped / unknown + evidence` で選ぶ。全profileを無条件実行しない。
+
+## 3. tool/modelではなくcapabilityを記録する
 
 正典を選んだ後、prompt内で実際に利用できる能力を `yes / no / unknown` と根拠付きで記録する。少なくともfile検索、shell/read-only command、test系、Web一次情報、visual inspection（資料・UI。doc-vs-impl正典のみ）、並列agent、独立verifier、file編集、plan/report作成を確認する。あわせて監査agent自身の実行mode（read-only等の制約mode、sandbox、network制限の有無）を記録し、全許可modeで動いた場合はその旨を明記する。
 
@@ -82,20 +96,6 @@ prompt文の禁止は技術的な強制ではない。起動環境は正典promp
 対象の .git/config がprogramを指すkey（core.fsmonitor、core.hooksPath、diff.external、filter / textconv等）を持つと、git status / diff等の読取でもそのprogramが動く。harnessが起動時に打つgitはpromptから止められないため、管理下でない対象、または .git ごと複写・archiveで渡された対象は、.git を除いた読取専用copyで開く。.git を残す場合は、起動前に .git/config、.git/config.worktree、.git/modules 配下の各config（いずれもinclude先を含む）にprogramを指すkeyが無いことを起動側がfileとして確かめる。GIT_CONFIG_COUNT系の環境変数で core.fsmonitor=false と safe.bareRepository=explicit を与えても止まるのはfsmonitorとembedded bare repositoryだけで、core.hooksPath、diff.external、filter / textconvは止まらない。
 
 test / lint / typecheckは対象のcode・設定・pluginを実行する。管理下でない対象（第三者由来・受領物・未reviewのbranch）は、依頼文に「対象は管理下でない」と1行書いて正典promptへ示したうえで、`検証モード: 静的` を指定するか、sandboxとnetwork遮断の中で動かす。
-
-## 3. appのDB区分とprofile
-
-DB区分はfile選択ではなく `audit_app.md` の引数として渡す。
-
-| user指定/状況 | `DB区分` |
-|---|---|
-| 明示的にDBあり | `あり` |
-| 明示的にDBなし | `なし` |
-| 未指定 | `自動` |
-
-自動時はpromptがmanifest、dependency/lock、schema、migration、ORM/SQL、DB driver、接続設定を軽く確認し、`あり / なし / unknown` と根拠をreportへ残す。判定不能でも本番接続やmigrationを試さない。
-
-appはWeb/API、AI/agent/MCP/RAG、native、desktop、mobile、browser extension、CLI、library/package、CI/CD/supply chain、cloud/IaC/Kubernetes、DBあり/なしを複数profileとして `selected / skipped / unknown + evidence` で選ぶ。全profileを無条件実行しない。
 
 ## 引数
 
